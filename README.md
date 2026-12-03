@@ -8,6 +8,7 @@
 - **官方网站（产品故事与价值主张）**：https://lxnbook.github.io/jiajian-classroom/site/home.html
 - **四级教研闭环在线演示系统（8 步实景交互）**：https://lxnbook.github.io/jiajian-classroom/site/index.html
 - **全国教育装备展 · 现场定制 4 页彩色 A4 方案画册生成器**：https://lxnbook.github.io/jiajian-classroom/site/brochure.html
+- **品牌与 UI 设计规范（Birchline 色值、字体、组件与印刷标准）**：https://lxnbook.github.io/jiajian-classroom/site/brand.html
 
 *(访问根地址 https://lxnbook.github.io/jiajian-classroom/ 将自动跳转至官方网站。)*
 
@@ -20,7 +21,8 @@
 └── site/
     ├── home.html         # 官方网站（home.css / home.js）
     ├── index.html        # 四级教研 8 步演示系统（style.css / data.js / app.js / app2.js / pro.js / ai.js）
-    └── brochure.html     # 现场定制 4 页 A4 方案画册（brochure.css / brochure.js，支持 DeepSeek 深度定制）
+    ├── brochure.html     # 现场定制 4 页 A4 方案画册（brochure.css / brochure.js，支持 DeepSeek 深度定制）
+    └── brand.html        # 整体品牌与 UI 设计规范（单文件独立版，含一键复制色值与 Token 源码）
 ```
 
 ## 核心特性
