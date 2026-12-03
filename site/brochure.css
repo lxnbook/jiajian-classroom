@@ -21,7 +21,8 @@ input,select,textarea{font-family:inherit;font-size:13.5px;color:var(--ink)}
 .ctrl{background:#FAF9F5;border-right:1px solid var(--line);display:flex;flex-direction:column;height:100vh;position:sticky;top:0}
 .ctrl-hd{padding:16px 20px;border-bottom:1px solid var(--line);background:#F4F1EA;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:32px;height:32px;border-radius:9px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:18px;font-weight:700;flex:none}
+.logo{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo svg,.cov-logo svg{width:100%;height:100%;display:block}
 .brand b{font-family:var(--serif);font-size:17px;display:block;line-height:1.15}
 .brand small{font-size:11px;color:var(--sub)}
 .hd-links{display:flex;gap:6px}
@@ -113,7 +114,7 @@ input,select,textarea{font-family:inherit;font-size:13.5px;color:var(--ink)}
 /* ===== PAGE 1 · 杂志级 Birchline 彩打封面 ===== */
 .cov-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9mm}
 .cov-brand{display:flex;align-items:center;gap:10px}
-.cov-logo{width:36px;height:36px;border-radius:9px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700}
+.cov-logo{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .cov-brand b{font-family:var(--serif);font-size:19px;letter-spacing:.5px;display:block;line-height:1.15}
 .cov-brand span{font-family:var(--mono);font-size:9.5px;color:var(--g500);letter-spacing:1.1px}
 .cov-no{font-family:var(--mono);font-size:10.5px;padding:4px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--sub)}

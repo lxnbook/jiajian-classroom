@@ -22,7 +22,8 @@
     ├── home.html         # 官方网站（home.css / home.js）
     ├── index.html        # 四级教研 8 步演示系统（style.css / data.js / app.js / app2.js / pro.js / ai.js）
     ├── brochure.html     # 现场定制 4 页 A4 方案画册（brochure.css / brochure.js，支持 DeepSeek 深度定制）
-    └── brand.html        # 整体品牌与 UI 设计规范（单文件独立版，含一键复制色值与 Token 源码）
+    ├── brand.html        # 整体品牌与 UI 设计规范（含官方 Logo 资产库、色值对比度与 Token 源码）
+    └── assets/logo/      # 官方「对话气泡 × 加减」矢量 Logo 库（8 款配色 + 深底反白版 SVG）
 ```
 
 ## 核心特性

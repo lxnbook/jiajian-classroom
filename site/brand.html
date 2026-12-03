@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>加减课堂 · 品牌与 UI 设计规范（Birchline Brand Guidelines）</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg">
 <meta name="description" content="加减课堂整体品牌设计规范：Logo 标志、Birchline 暖纸编辑风色彩体系与精准色值、字体排版、间距圆角、核心 UI 组件、80g 彩打 A4 规范及可复制 Design Tokens。">
 <style>
 /* ===== 加减课堂 · 品牌与 UI 设计规范（Birchline Editorial System） ===== */
@@ -50,7 +51,8 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .nav{position:sticky;top:0;z-index:30;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-1px;box-shadow:0 2px 8px rgba(217,119,87,.26);flex:none}
+.logo{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:100%;height:100%;display:block}
 .brand b{font-family:var(--serif);font-size:17.5px;display:block;line-height:1.15;letter-spacing:.4px}
 .brand small{font-size:11px;color:var(--g500);font-family:var(--mono);letter-spacing:.5px}
 .nav-links{display:flex;align-items:center;gap:20px;font-size:13.5px;color:var(--sub)}
@@ -126,7 +128,8 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .anatomy-stage{background:var(--bg);border:1px dashed var(--line-s);border-radius:12px;padding:28px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin:12px 0 16px;position:relative}
 .safe-box{position:relative;padding:20px;border:1px dashed var(--clay);background:rgba(217,119,87,.05);border-radius:14px}
 .safe-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#fff;padding:0 6px;font-family:var(--mono);font-size:10px;color:var(--clay-d);white-space:nowrap}
-.logo-xl{width:80px;height:80px;border-radius:22px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:-2px;box-shadow:0 8px 22px rgba(217,119,87,.30)}
+.logo-xl{width:88px;height:88px;display:grid;place-items:center}
+.logo-xl svg{width:100%;height:100%;display:block}
 .lockup-xl{display:flex;align-items:center;gap:14px}
 .lockup-xl b{font-family:var(--serif);font-size:30px;letter-spacing:1px;display:block;line-height:1.15}
 .lockup-xl span{font-family:var(--mono);font-size:11.5px;color:var(--g500);letter-spacing:1.2px}
@@ -146,6 +149,20 @@ input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 .var-lk b{font-family:var(--serif);font-size:18px;letter-spacing:.5px}
 
 .dodont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.logo-lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.ll-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.ll-stage{height:106px;display:grid;place-items:center;padding:16px;border-bottom:1px solid var(--line);position:relative}
+.ll-stage svg{width:64px;height:64px;display:block}
+.ll-stage .ll-tag{position:absolute;top:9px;left:10px;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(20,20,19,.07);color:var(--sub)}
+.ll-stage.is-dark{background:#141413;border-bottom-color:#2A2A28}
+.ll-stage.is-dark .ll-tag{background:rgba(255,255,255,.14);color:#FAF9F5}
+.ll-bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ll-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ll-title b{font-family:var(--serif);font-size:15px}
+.ll-title code{font-family:var(--mono);font-size:10.5px;color:var(--g500)}
+.ll-desc{font-size:12px;color:var(--sub);line-height:1.5}
+.ll-acts{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.ll-acts .btn{flex:1;padding:6px 8px;font-size:12px;border-radius:7px}
 .dd-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .dd-c.do{border-top:3px solid var(--olive)}
 .dd-c.dont{border-top:3px solid var(--clay)}
@@ -286,7 +303,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
 /* ===== 响应式（严格限定 screen，绝不干扰打印） ===== */
 @media screen and (max-width:1040px){
   .hero-grid,.logo-grid,.print-grid{grid-template-columns:minmax(0,1fr)}
-  .color-grid,.scale-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .color-grid,.scale-grid,.logo-lib{grid-template-columns:repeat(2,minmax(0,1fr))}
   .font-cards{grid-template-columns:minmax(0,1fr)}
   .nav-links{display:none}
 }
@@ -303,7 +320,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
   .nav-acts .hide-sm{display:none}
 }
 @media screen and (max-width:480px){
-  .color-grid,.scale-grid{grid-template-columns:minmax(0,1fr)}
+  .color-grid,.scale-grid,.logo-lib{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ===== 规范手册 A4 打印适配 ===== */
@@ -325,7 +342,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="home.html">
-      <span class="logo">±</span>
+      <span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span>
       <span><b>加减课堂</b><small>BRAND &amp; UI GUIDELINES v1.0</small></span>
     </a>
     <nav class="nav-links">
@@ -427,8 +444,8 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
   <div class="wrap">
     <div class="sec-hd">
       <div class="kicker">01 · BRAND IDENTITY &amp; MARK</div>
-      <h2>品牌标识（±）与构建规范</h2>
-      <p>品牌徽标取数学与教学中最朴素的符号「<strong>±</strong>」：上为「+」代表为教研驱动做加法，下为「−」代表为老师工作做减法；衬线粗体置于圆角陶红方印中，兼具教研印章的庄重感与现代产品的亲和力。</p>
+      <h2>官方品牌标识（对话气泡 × 加减）与构建规范</h2>
+      <p>正式图形标将「<strong>课堂师生对话气泡</strong>」与「<strong>+ / − 加减符号</strong>」融为一体：左上陶红气泡内嵌镂空「+」象征教研驱动与教学增值，右下墨黑气泡内嵌镂空「−」象征为老师工作做减法；两枚气泡之间以精准圆弧负空间自然咬合，兼顾高辨识度、现代硬件丝印与 80g 彩打清晰度。</p>
     </div>
 
     <div class="logo-grid">
@@ -437,7 +454,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
         <div class="anatomy-stage">
           <div class="safe-box">
             <span class="safe-tag">安全留白 ≥ 0.25× 图标宽</span>
-            <div class="logo-xl">±</div>
+            <div class="logo-xl"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></div>
           </div>
           <div class="lockup-xl">
             <div>
@@ -447,50 +464,53 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
           </div>
         </div>
         <div class="spec-kv">
-          <div class="kv"><span>圆角比例</span><b>27.5%（40px → 11px）</b></div>
-          <div class="kv"><span>最小数字尺寸</span><b>24 × 24 px</b></div>
-          <div class="kv"><span>最小印刷尺寸</span><b>8 × 8 mm</b></div>
+          <div class="kv"><span>矢量网格</span><b>64 × 64 · evenodd 负空间</b></div>
+          <div class="kv"><span>最小数字尺寸</span><b>24 × 24 px（Favicon）</b></div>
+          <div class="kv"><span>最小印刷/丝印</span><b>8 × 8 mm（单色可用）</b></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="tb-lbl">OFFICIAL LOCKUP VARIANTS</div>
+        <div class="tb-lbl">OFFICIAL BACKGROUND LOCKUPS</div>
         <div class="variants-4">
           <div class="var-box warm">
-            <div class="var-lk"><span class="logo">±</span><b>加减课堂</b></div>
-            <small>标准暖纸版 · #FAF9F5 底（首选）</small>
+            <div class="var-lk"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span><b>加减课堂</b></div>
+            <small>标准暖纸版 · 01 陶红×墨黑（首选）</small>
           </div>
           <div class="var-box pure">
-            <div class="var-lk"><span class="logo">±</span><b>加减课堂</b></div>
-            <small>纯白印刷版 · #FFFFFF A4 纸面</small>
+            <div class="var-lk"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span><b>加减课堂</b></div>
+            <small>纯白印刷版 · A4 方案画册 / 报告抬头</small>
           </div>
           <div class="var-box dark">
-            <div class="var-lk"><span class="logo">±</span><b>加减课堂</b></div>
-            <small>深墨反白版 · #141413 展板/页尾</small>
+            <div class="var-lk"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#FFFFFF" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#FFFFFF" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span><b>加减课堂</b></div>
+            <small>深墨反白版 · #141413 展板/页尾专用</small>
           </div>
           <div class="var-box mono">
-            <div class="var-lk"><span class="logo" style="background:var(--slate);box-shadow:none">±</span><b>加减课堂</b></div>
-            <small>单色墨黑版 · 黑白打印/盖章</small>
+            <div class="var-lk"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#141413" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span><b>加减课堂</b></div>
+            <small>单色墨黑版 · 硬件外壳丝印/黑白打印</small>
           </div>
         </div>
       </div>
     </div>
 
+    <h3 class="sub-h">官方矢量 Logo 配色资产库（共 9 款 · 支持复制 SVG 与直接下载）</h3>
+    <div class="logo-lib" id="logoLib"></div>
+
     <div class="dodont">
       <div class="dd-c do">
         <h4>✓ 正确应用原则（Do）</h4>
         <ul>
-          <li><strong>优先使用横向标准组合：</strong>左侧 <code>±</code> 陶红圆角方印 + 右侧衬线体「加减课堂」，副标题使用等宽大写英文或 6–8 字中文标语。</li>
-          <li><strong>保持口号语义成对出现：</strong>在官网首屏、画册封面与展板主视觉中，建议将「− 为老师工作做减法（陶红）」与「+ 为教研驱动做加法（橄榄绿）」并置强化记忆。</li>
-          <li><strong>保留充足暖纸留白：</strong>徽标四周留白不得小于方印边长的 25%，切勿紧贴边框或复杂摄影图。</li>
+          <li><strong>优先使用标准双色版（01 陶红×墨黑）：</strong>左侧对话气泡图形标直接落于暖纸或纯白底上，右侧搭配衬线体「加减课堂」，无需额外套实色方框。</li>
+          <li><strong>保持负空间镂空纯净：</strong>图形内的 <code>+</code> 与 <code>−</code> 及双气泡间弧形缝隙均为真透明镂空，自动透出底纸色；深色背景须切换为「09 深底反白版」。</li>
+          <li><strong>硬件与黑白场景用单色版：</strong>KeyPad 答题器外壳丝印、激光镭雕、公章及黑白复印场景，统一使用「07 单色墨黑版」。</li>
         </ul>
       </div>
       <div class="dd-c dont">
         <h4>✕ 禁止使用红线（Don't）</h4>
         <ul>
-          <li><strong>严禁使用赛博科技蓝/霓虹渐变：</strong>不得将方印替换为发光渐变或高饱和纯红/纯蓝，避免与产品温润务实的教育气质冲突。</li>
-          <li><strong>严禁拉伸变形或替换字体：</strong>不得使用圆体/手写卡通体替代「加减课堂」衬线标准字，亦不可单独拆分 <code>+</code> <code>−</code> 改变符号重心。</li>
-          <li><strong>严禁违背产品红线的视觉暗示：</strong>配图与图标中严禁出现摄像头监控、学生排名金字塔、人手一台昂贵平板等与产品理念相悖的画面。</li>
+          <li><strong>严禁将陶红标压在陶红底上：</strong>不得再给图形标额外套陶红色块背景或霓虹发光渐变，防止左上 <code>+</code> 气泡与底色融合消失。</li>
+          <li><strong>严禁拉伸变形或破坏咬合缝隙：</strong>不得改变 64×64 等比比例、调换上下气泡位置或填实中间负空间圆弧，亦不可用卡通圆体替代「加减课堂」衬线字。</li>
+          <li><strong>严禁违背产品红线的视觉暗示：</strong>配图与宣传物料中严禁出现摄像头监控、学生排名金字塔、人手一台昂贵平板等与产品理念相悖的画面。</li>
         </ul>
       </div>
     </div>
@@ -771,7 +791,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
           <div class="a4-margin-guide" title="10mm/12mm 物理安全区"></div>
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div style="display:flex;align-items:center;gap:5px">
-              <span style="width:16px;height:16px;border-radius:4px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:10px;font-weight:700">±</span>
+              <span style="width:18px;height:18px;display:inline-flex"><svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span>
               <b style="font-family:var(--serif);font-size:10px">加减课堂</b>
             </div>
             <span style="font-family:var(--mono);font-size:7px;color:var(--g500)">JJ-2026</span>
@@ -826,7 +846,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
 <footer class="footer">
   <div class="wrap ft-in">
     <div style="display:flex;align-items:center;gap:10px">
-      <span class="logo" style="width:28px;height:28px;font-size:15px;border-radius:7px">±</span>
+      <span class="logo" style="width:30px;height:30px"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span>
       <span><b style="font-family:var(--serif);color:var(--ink)">加减课堂</b> · 品牌与 UI 设计规范 v1.0</span>
     </div>
     <div class="ft-links">
@@ -926,7 +946,7 @@ const CSS_SNIPPET = `/* ===== 加减课堂 · Birchline Brand Design Tokens v1.0
 }`;
 
 const JSON_SNIPPET = JSON.stringify({
-  brand: { name: '加减课堂', mark: '±', tagline: 'AI 赋能教学，从课堂数据开始', motto: ['为老师工作做减法', '为教研驱动做加法'] },
+  brand: { name: '加减课堂', mark: 'dual-bubble-plus-minus', logoSvg: 'assets/logo/logo.svg', tagline: 'AI 赋能教学，从课堂数据开始', motto: ['为老师工作做减法', '为教研驱动做加法'] },
   color: {
     core: { clay: '#D97757', olive: '#788C5D', sky: '#6A8CAF', oat: '#E3DACC', slate: '#141413', g500: '#7A7871', g300: '#CECBC2', white: '#FFFFFF' },
     semantic: { clayHover: '#C66545', clayDeep: '#A84C2F', claySoft: '#FAF0EB', oliveDeep: '#4C5E36', oliveSoft: '#EEF3E8', skyDeep: '#456587', skySoft: '#ECF2F7', warn: '#936723', warnSoft: '#F7EFE0' },
@@ -1077,6 +1097,43 @@ document.getElementById('demoChips').addEventListener('click', e => {
 });
 document.getElementById('printSpecBtn').addEventListener('click', () => window.print());
 
+const LOGO_VARIANTS = [
+  { id:'01', name:'01 · 陶红 × 墨黑', file:'01-clay-slate.svg', c1:'#D97757', c2:'#141413', bg:'#FAF9F5', tag:'官方主标 · 首选', desc:'官网、在线系统、A4 画册封面与 Favicon 全站默认主色。' },
+  { id:'02', name:'02 · 陶红 × 橄榄绿', file:'02-clay-olive.svg', c1:'#D97757', c2:'#788C5D', bg:'#FAF9F5', tag:'教研增值主题', desc:'适合校本磨课、薄弱校增值成长报告与正向激励物料。' },
+  { id:'03', name:'03 · 陶红 × 天蓝灰', file:'03-clay-sky.svg', c1:'#D97757', c2:'#6A8CAF', bg:'#FAF9F5', tag:'AI 课堂主题', desc:'适合 AI 教研专题页、DeepSeek 联合发布与智能功能角标。' },
+  { id:'04', name:'04 · 单色陶红', file:'04-clay-mono.svg', c1:'#D97757', c2:'#D97757', bg:'#FFFFFF', tag:'单色品牌印', desc:'单色红章、宣传折页角标、手提袋单色丝印。' },
+  { id:'05', name:'05 · 橄榄绿 × 墨黑', file:'05-olive-slate.svg', c1:'#788C5D', c2:'#141413', bg:'#FAF9F5', tag:'区域均衡专题', desc:'适合区级教研白皮书、乡村学校均衡帮扶专题。' },
+  { id:'06', name:'06 · 天蓝灰 × 墨黑', file:'06-sky-slate.svg', c1:'#6A8CAF', c2:'#141413', bg:'#FAF9F5', tag:'理性数据专题', desc:'适合技术架构文档、数据合规与接口开放平台。' },
+  { id:'07', name:'07 · 单色墨黑', file:'07-slate-mono.svg', c1:'#141413', c2:'#141413', bg:'#F4F1EA', tag:'硬件丝印/黑白打', desc:'KeyPad 答题器外壳丝印、激光雕刻、黑白激光打印专用。' },
+  { id:'08', name:'08 · 墨黑 × 燕麦米', file:'08-slate-oat.svg', c1:'#141413', c2:'#E3DACC', bg:'#FFFFFF', tag:'克制水印/封底', desc:'A4 报告低干扰水印、高端文具礼盒压纹与封底落款。' },
+  { id:'09', name:'09 · 深底纯白反白', file:'09-white-inverted.svg', c1:'#FFFFFF', c2:'#FFFFFF', bg:'#141413', dark:true, tag:'深色展板专用', desc:'用于深墨黑展位背板、暗色页尾及深色硬件机身反白印制。' }
+];
+function buildLogoSvg(c1, c2) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g fill-rule="evenodd"><path fill="${c1}" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="${c2}" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg>`;
+}
+function renderLogoLib() {
+  document.getElementById('logoLib').innerHTML = LOGO_VARIANTS.map((v, idx) => `
+    <article class="ll-card">
+      <div class="ll-stage ${v.dark ? 'is-dark' : ''}" style="background:${v.bg}">
+        <span class="ll-tag">${v.tag}</span>
+        ${buildLogoSvg(v.c1, v.c2)}
+      </div>
+      <div class="ll-bd">
+        <div class="ll-title"><b>${v.name}</b><code>${v.c1} / ${v.c2}</code></div>
+        <div class="ll-desc">${v.desc}</div>
+        <div class="ll-acts">
+          <button type="button" class="btn ghost sm" onclick="copyLogoSvg(${idx})">复制 SVG</button>
+          <a class="btn sec sm" href="assets/logo/${v.file}" download="${v.file}">下载 .svg</a>
+        </div>
+      </div>
+    </article>`).join('');
+}
+function copyLogoSvg(idx) {
+  const v = LOGO_VARIANTS[idx];
+  if (v) copyText(buildLogoSvg(v.c1, v.c2), `${v.name} SVG 代码`);
+}
+
+renderLogoLib();
 renderHeroSwatches();
 renderCoreColors();
 renderScales();

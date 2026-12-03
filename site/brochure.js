@@ -483,7 +483,7 @@ function renderBooklet() {
     <article class="sheet">
       <div class="cov-top">
         <div class="cov-brand">
-          <span class="cov-logo">±</span>
+          <span class="cov-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span>
           <div><b>加减课堂</b><span>JIAJIAN CLASSROOM · AI × CLASSROOM DATA</span></div>
         </div>
         <div class="cov-no">${ai ? '✦ DeepSeek 定制 · ' : '专属编号 '}${code}</div>
@@ -628,8 +628,9 @@ function renderBooklet() {
           </p>
         </div>
         <div class="qr-box">
-          <strong style="font-family:var(--serif);font-size:13px;color:var(--ink)">± 加减课堂</strong>
-          <span>现场可贴顾问<br>企微 / 演示码</span>
+          <span style="width:28px;height:28px;display:block;margin-bottom:2px"><svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block" aria-hidden="true"><g fill-rule="evenodd"><path fill="#D97757" d="M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z"/><path fill="#141413" d="M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z"/></g></svg></span>
+          <strong style="font-family:var(--serif);font-size:11.5px;color:var(--ink)">加减课堂</strong>
+          <span>贴顾问企微/演示码</span>
         </div>
       </div>
 
