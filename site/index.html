@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加减课堂 · 课堂数据驱动的四级教研闭环</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 侧栏 -->
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><span>±</span></div>
+      <div><b id="brandName">加减课堂</b><small>以减负促提质 · 四级教研闭环</small></div>
+    </div>
+
+    <div class="picker">
+      <div class="pk-l">学段</div>
+      <div class="chips seg" id="stageChips"></div>
+      <div class="pk-l">学科</div>
+      <div class="chips grid3" id="subjChips"></div>
+    </div>
+
+    <label class="demo-sw" title="开启后点击任意步骤将自动补全前置演示数据并直达">
+      <input type="checkbox" id="demoJump" checked>
+      <span>⚡ 演示直达（任意步骤可跳）</span>
+    </label>
+
+    <nav class="steps" id="steps">
+      <button class="step ov" data-s="0"><i></i><div><div class="n">00 · 汇报开场</div><b>方案总览</b><span>四级架构与跨省落地路线</span></div></button>
+      <div class="flow-l">一节课 · 老师</div>
+      <button class="step" data-s="1"><i></i><div><div class="n">01 · 课前</div><b>备课</b><span>经验库推荐 + 教案解析</span></div></button>
+      <button class="step" data-s="2"><i></i><div><div class="n">02 · 课中</div><b>拍照出题</b><span>识别题目，备好变式题</span></div></button>
+      <button class="step" data-s="3"><i></i><div><div class="n">03 · 课中</div><b>首测 + AI 建议</b><span>当堂分析、教学建议</span></div></button>
+      <button class="step" data-s="4"><i></i><div><div class="n">04 · 课中</div><b>变式复测</b><span>讲完再测，看是否掌握</span></div></button>
+      <button class="step" data-s="5"><i></i><div><div class="n">05 · 课后</div><b>自动对照</b><span>教案 × 两轮数据</span></div></button>
+      <div class="flow-l in">辖区 · 教研室</div>
+      <button class="step" data-s="6"><i></i><div><div class="n">06 · 教研室</div><b>区域看板</b><span>哪校哪班哪个知识点有问题</span></div></button>
+      <button class="step" data-s="7"><i></i><div><div class="n">07 · 教研室</div><b>统一诊断</b><span>下发题目，分清原因</span></div></button>
+      <button class="step" data-s="8"><i></i><div><div class="n">08 · 教研室</div><b>经验库</b><span>优中选优，推给新老师</span></div></button>
+    </nav>
+
+    <div class="side-ft">
+      <span class="ai-st" id="aiSt"></span>
+      <button class="btn sec full" id="openCfg">⚙ 汇报定制与参数</button>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb" id="lessonPill"></div>
+      <div class="top-acts">
+        <a class="btn ghost sm" href="home.html">← 产品官网</a>
+        <a class="btn ghost sm" href="brochure.html">📄 定制画册</a>
+        <button class="btn ghost sm" id="topSecBtn">🛡 权限合规</button>
+        <div class="quick-loc-wrap">
+          <button class="class-pill" id="classPill" title="展台快捷入口：点击 3 秒切换来宾所在省市区与学校名"><span class="dot"></span>东湖区 · 东湖实验小学 · 四年级(1)班 · 张老师</button>
+          <div class="quick-pop" id="quickLocPop" role="dialog" aria-label="3 秒快捷切换来宾地区">
+            <div class="qp-hd"><b>⚡ 现场 3 秒切换来宾地区</b><button class="x" id="closeQuickPop" aria-label="关闭">✕</button></div>
+            <div class="qp-row">
+              <label><span>省市区县</span><input id="qpRegion" placeholder="如：绵阳市涪城区"></label>
+              <label><span>学校前缀</span><input id="qpSchool" placeholder="如：城南实验"></label>
+            </div>
+            <div class="qp-acts">
+              <button class="btn sm" id="qpApply">立即全站切换</button>
+              <button class="btn ghost sm" id="qpMore">更多定制…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="levels" id="levels" aria-label="四级教研联动导航">
+      <button class="lv" data-lv="1" data-jump="1"><i>L1</i><div><b>班级课堂</b><span>01–04 采集干预</span></div></button>
+      <button class="lv" data-lv="2" data-jump="5"><i>L2</i><div><b>校教研组</b><span>05 同课对照</span></div></button>
+      <button class="lv" data-lv="3" data-jump="6"><i>L3</i><div><b>区教研室</b><span>06–07 看板诊断</span></div></button>
+      <button class="lv" data-lv="4" data-jump="8"><i>L4</i><div><b>经验闭环</b><span>08 反哺备课</span></div></button>
+    </div>
+
+    <!-- 0 方案总览 -->
+    <section class="panel" id="s0"><div id="s0Body"></div></section>
+
+    <!-- 1 备课 -->
+    <section class="panel" id="s1">
+      <div class="ph"><span class="ph-k">STEP 01 · 课前</span><h2>备课</h2><p>从经验库采用优秀教案，或上传自己的教案，AI 自动拆出知识点和课堂检测点</p></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3><span class="ic-b">📚</span>区经验库推荐</h3>
+          <div class="hint">按“同等基础班级的复测提升幅度”排序，不按正确率高低</div>
+          <div id="recs"></div>
+          <div class="or"><span>或者用自己的教案</span></div>
+          <textarea id="planText" rows="5" placeholder="把教案文字粘贴到这里（Word 里全选复制即可）"></textarea>
+          <div class="row" style="margin-top:10px">
+            <label class="btn ghost sm file">选择文件（txt / md / 图片）<input type="file" id="planFile" accept=".txt,.md,image/*"></label>
+            <button class="btn ai sm" id="parseBtn">✦ AI 解析教案</button>
+            <span class="muted" id="planFileName"></span>
+          </div>
+          <div class="note" id="planNote"></div>
+        </div>
+        <div class="card ai-card scan" id="planCard">
+          <h3><span class="ic-b ai-ic">✦</span>解析结果 <span class="src" id="planMode"></span></h3>
+          <div class="hint">知识点用规范表述，保证区里能按知识点汇总</div>
+          <div class="think" id="planThink"></div>
+          <div class="parsed" id="planOut"></div>
+        </div>
+      </div>
+      <div class="next"><button class="btn" id="to2" disabled>进入课堂 →</button></div>
+    </section>
+
+    <!-- 2 出题 -->
+    <section class="panel" id="s2">
+      <div class="ph"><span class="ph-k">STEP 02 · 课中</span><h2>拍照出题</h2><p>拍下课本或练习册上的题，AI 识别题目、核对答案，并提前备好变式题</p></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3><span class="ic-b">📷</span>拍下要考的题</h3>
+          <div class="hint">手机上点击会直接调起相机，也可以粘贴题目文字</div>
+          <div class="row" style="margin-bottom:14px">
+            <label class="btn ghost sm file">拍照 / 选图片<input type="file" id="photoFile" accept="image/*" capture="environment"></label>
+            <button class="btn ghost sm" id="useSampleQ">使用本课示例题目</button>
+          </div>
+          <div class="photo scan" id="photo"></div>
+          <textarea id="qText" rows="4" placeholder="或者在这里粘贴题目文字，例如：1. …… A. … B. … C. … D. …" style="margin-top:14px"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn ai" id="recogBtn">✦ 识别题目并生成变式题</button><span class="muted" id="recogNote"></span></div>
+        </div>
+        <div class="card ai-card">
+          <h3><span class="ic-b ai-ic">✦</span>识别结果 <span class="src" id="qMode"></span><span class="tag" style="margin-left:auto" id="qCount">等待识别</span></h3>
+          <div class="hint">点选项可以改答案。置信度低的题会标出来，请老师看一眼</div>
+          <div class="qcards" id="qcards"></div>
+          <details id="cmdWrap" style="display:none;margin-top:12px"><summary class="muted">查看自动生成的答题器指令</summary><pre class="cmd" id="cmd"></pre></details>
+        </div>
+      </div>
+      <div class="next"><button class="btn ghost" data-go="1">← 上一步</button><button class="btn" id="to3" disabled>确认答案，下发到答题器 →</button></div>
+    </section>
+
+    <!-- 3 首测 -->
+    <section class="panel" id="s3">
+      <div class="ph">
+        <div class="ph-main"><span class="ph-k">STEP 03 · 课中</span><h2>首测与实时建议</h2><p>学生用答题器作答，数据实时回传；作答结束后 AI 给出可以马上执行的教学建议</p></div>
+        <div class="seg-t" id="viewSwitch"><button data-v="teacher" class="on">📱 教师平板视角</button><button data-v="screen">🖥️ 教室大屏投影</button></div>
+      </div>
+      <div class="timebar">
+        <span class="tb-l">⏱ 40 分钟常态课节奏</span>
+        <div class="tb-track" title="嵌入式两轮微测 + 精讲总计仅占 7 分钟">
+          <i style="width:70%;background:var(--oat)">新课 28′</i>
+          <i style="width:5%;background:var(--sky);color:#fff">2′</i>
+          <i style="width:7.5%;background:var(--clay);color:#fff">3′</i>
+          <i style="width:5%;background:var(--olive);color:#fff">2′</i>
+          <i style="width:12.5%;background:var(--oat-soft)">小结 5′</i>
+        </div>
+        <span class="tb-r">微测+讲评+复测 <b>仅占 7 分钟</b>，不拖堂</span>
+      </div>
+      <div class="screen-note" id="screenNote">🖥️ <b>当前为教室大屏投影视角</b>：已自动隐藏学号对错标记、基站流水与 AI 私密教学建议，仅向全班展示匿名提交状态与选项分布，保护学生隐私与教师授课自主权。</div>
+      <div class="grid live">
+        <div class="card">
+          <h3><span class="ic-b">🎛</span>全班作答 <span class="tag k" style="margin-left:auto" id="baseTag"></span></h3>
+          <div class="hint">作答为模拟数据；正式版来自答题器基站实时回传</div>
+          <div class="stat">
+            <div><b id="a-in">0</b><span>已提交 / <em class="nStu"></em></span></div>
+            <div><b id="a-avg">--</b><span>平均用时（秒）</span></div>
+            <div class="hl"><b id="a-acc">--</b><span>整体正确率</span></div>
+          </div>
+          <div class="board">讲 台</div>
+          <div class="seat-leg"><span><i class="ok"></i>全对</span><span><i class="miss"></i>有错题</span><span><i></i>未提交</span><span class="muted">悬停座位看作答详情</span></div>
+          <div class="seats" id="a-seats"></div>
+          <div class="row" style="margin-top:16px"><button class="btn coral" id="a-start">▶ 开始作答</button><button class="btn ghost sm" id="a-fast">⚡ 极速完成</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic-b">📊</span>实时选项分布</h3>
+          <div class="hint">高亮为标准答案</div>
+          <div id="a-dist"></div>
+          <div class="log" id="a-log"></div>
+          <div class="alert" id="alert"></div>
+        </div>
+      </div>
+      <div class="screen-coach-mask" id="screenCoachMask">🔒 AI 实时教学建议与错题异常报警已在大屏投影端自动隐藏，仅教师平板可见。<button class="btn sec sm" id="backTeacherView">切回教师平板视角查看建议</button></div>
+      <div class="coach" id="coach">
+        <div class="card ai-card glow">
+          <h3><span class="ic-b ai-ic">✦</span>AI 实时教学建议 <span class="src" id="coachMode"></span><span class="tag d">仅老师平板可见</span></h3>
+          <div class="hint" id="coachHint"></div>
+          <div id="tips"></div>
+          <div class="row" style="justify-content:flex-end;margin-top:8px">
+            <button class="btn ghost sm" id="skipRe">这次不复测，直接下课</button>
+            <button class="btn coral" id="toRe">推送变式题复测 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 复测 -->
+    <section class="panel" id="s4">
+      <div class="ph"><span class="ph-k">STEP 04 · 课中</span><h2>变式复测</h2><p>只针对没达标的知识点，换一种问法再测一次，看讲解是否真的有效</p></div>
+      <div class="grid live">
+        <div class="card">
+          <h3><span class="ic-b">🔁</span>复测题目 <span class="tag c" style="margin-left:auto">只测没达标的知识点</span></h3>
+          <div class="hint">换了数字或情境，考的是同一个知识点</div>
+          <div class="qcards" id="varCards"></div>
+          <div class="stat" style="margin-top:16px">
+            <div><b id="b-in">0</b><span>已提交 / <em class="nStu"></em></span></div>
+            <div><b id="b-gain">--</b><span>平均提升（百分点）</span></div>
+            <div class="hl"><b id="b-acc">--</b><span>复测正确率</span></div>
+          </div>
+          <div class="board">讲 台</div>
+          <div class="seat-leg"><span><i class="ok"></i>全对</span><span><i class="miss"></i>有错题</span><span><i></i>未提交</span><span class="muted">悬停座位看作答详情</span></div>
+          <div class="seats" id="b-seats"></div>
+          <div class="row" style="margin-top:16px"><button class="btn coral" id="b-start">▶ 开始复测</button><button class="btn ghost sm" id="b-fast">⚡ 极速完成</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic-b">📈</span>首测 → 复测</h3>
+          <div class="hint">同一个知识点，讲解前后的变化</div>
+          <div id="baList"></div>
+          <div class="log" id="b-log"></div>
+          <div class="ai-box" id="reAi" style="margin-top:12px;display:none"></div>
+        </div>
+      </div>
+      <div class="next"><button class="btn ghost" data-go="3">← 上一步</button><button class="btn" id="to5" disabled>下课，查看自动对照 →</button></div>
+    </section>
+
+    <!-- 5 对照 -->
+    <section class="panel" id="s5">
+      <div class="ph">
+        <div class="ph-main"><span class="ph-k">STEP 05 · 课后 · L2 校教研组</span><h2>校本自动对照与磨课</h2><p>教案检测点与两轮数据自动对齐，教研组基于实证差异开展同课异构磨课，老师零填表</p></div>
+        <button class="btn sec sm" id="exportLessonDoc">📄 导出《单课实录与反思单》</button>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <h3><span class="ic-b">🧾</span>教案检测点 × 课堂两轮数据</h3>
+        <div class="hint">课后自动生成</div>
+        <div class="tbl"><table id="cmpTable"></table></div>
+      </div>
+      <div class="grid g2e">
+        <div class="card ai-card">
+          <h3><span class="ic-b ai-ic">✦</span>教案自动补全</h3>
+          <div class="hint">课堂实况已写入教案，老师只需补一句反思</div>
+          <div class="ai-box" id="planAppend" style="margin-bottom:12px"></div>
+          <textarea id="reflect" rows="3" placeholder="一句话反思（可不写）"></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn sm" id="saveReflect">保存到教案</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic-b">👥</span>同一份教案，三个班的同课异构对照 <span class="tag s" style="margin-left:auto;display:none" id="v2Badge"></span></h3>
+          <div class="hint">点击任意班级行，查看教学设计差异点，支持一键合并为校本 v2 教案</div>
+          <div class="tbl"><table id="parTable"></table></div>
+          <div class="par-diff" id="parDiff"></div>
+        </div>
+      </div>
+      <div class="next"><button class="btn ghost" id="back5" data-go="4">← 上一步</button><button class="btn coral" id="to6">切换到区教研室视角 →</button></div>
+    </section>
+
+    <!-- 6 区域看板 -->
+    <section class="panel" id="s6">
+      <div class="ph ph-r">
+        <div class="ph-main"><span class="ph-k">STEP 06 · 教研室 · L3 区域治理</span><h2>区域看板</h2><p>全区课堂数据自动汇总到知识点：既看单课热力图，也看一学期全区校际均衡与教研资产总账</p></div>
+        <div class="seg-t" id="s6Tab"><button data-tab="lesson" class="on">🗺 本课热力图</button><button data-tab="term">📈 本学期成效总览</button></div>
+      </div>
+      <div id="s6Lesson">
+      <div class="sum kpi4" id="bdKpi"></div>
+      <div class="grid g2b">
+        <div class="card">
+          <h3><span class="ic-b">🗺</span>班级 × 知识点 达标热力图 <span class="seg-t" id="bdMode"><button data-m="first" class="on">看首测</button><button data-m="gain">看复测提升</button></span></h3>
+          <div class="hint" id="bdHint"></div>
+          <div class="tier-bar" id="tierBar"></div>
+          <div class="tbl"><table class="heat" id="heat"></table></div>
+          <div class="legend" id="bdLegend"><span><i style="background:#E7EFE0"></i>达标</span><span><i style="background:#F5ECD9"></i>接近达标</span><span><i style="background:#F8E2D9"></i>低于预期</span><span><i style="background:#EEBEB0"></i>明显偏低</span><span class="muted">点格子看详情</span></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic-b">🔍</span>格子详情</h3>
+          <div class="hint">看板只能看到“哪里低”，分不清“为什么低”</div>
+          <div id="cellDetail"></div>
+          <h3 style="margin-top:18px"><span class="ic-b">⚠</span>问题清单 <span class="muted" style="font-weight:400">按首测从低到高</span></h3>
+          <div class="issues" id="issues"></div>
+        </div>
+      </div>
+      <div class="card ai-card glow cta" style="margin-top:16px">
+        <div class="cta-l">
+          <span class="tag c">全区共性薄弱</span>
+          <h3 id="ctaKp"></h3>
+          <div class="muted" id="ctaTxt"></div>
+        </div>
+        <button class="btn coral" id="toDiag">针对这个知识点发起统一诊断 →</button>
+      </div>
+      </div>
+      <div id="s6Term" style="display:none"></div>
+      <div class="next"><button class="btn ghost" data-go="5">← 上一步</button></div>
+    </section>
+
+    <!-- 7 诊断 -->
+    <section class="panel" id="s7">
+      <div class="ph ph-r">
+        <div class="ph-main"><span class="ph-k">STEP 07 · 教研室 · L3 归因与帮扶</span><h2>统一诊断与精准结对</h2><p>向全区下发防押题诊断，分清基础与教法归因，并对症发起跨校结对与 2 周追踪复盘</p></div>
+        <button class="btn sec sm" id="exportDiagDoc" disabled>📄 导出《区级诊断简报》</button>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3><span class="ic-b">🏛</span>下发统一诊断题</h3>
+          <div class="hint" id="diagHint"></div>
+          <div class="pickq" id="pickq"></div>
+          <dl class="kv" style="margin:14px 0 0"><dt>范围</dt><dd id="diagScope"></dd><dt>防押题</dt><dd id="diagLeak"></dd></dl>
+          <div class="cascade" id="cascade"></div>
+          <div class="row" style="margin-top:10px"><button class="btn coral" id="dispatch">逐级下发 ⇣</button><button class="btn ghost sm" id="d-fast">⚡ 极速完成</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic-b">📡</span>回收进度 <span class="tag k" style="margin-left:auto" id="recvTxt">未开始</span></h3>
+          <div class="prog"><i id="recvBar"></i></div>
+          <div class="muted" id="recvNote">各班作答数据由答题器基站自动回传，学校和老师不用上报</div>
+          <div id="diagWrap" style="display:none;margin-top:16px">
+            <div class="sum sum-click" id="sum"></div>
+            <div class="muted" style="margin:-6px 0 10px;font-size:12px">点击上方任意分类卡片，可筛选下方对应班级列表</div>
+            <div class="rule" id="rule"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="diagTableCard" style="margin-top:16px;display:none">
+        <h3><span class="ic-b">🗂</span>各班诊断结果 <span class="muted" style="font-weight:400" id="diagFilterNote">（示例数据，列出 8 个班）</span><button class="btn ghost sm" id="diagClearFilter" style="display:none;margin-left:auto">显示全部</button></h3>
+        <div class="hint">不显示学生信息；教师姓名只有教研室可见，不用于排名</div>
+        <div class="tbl"><table id="diagTable"></table></div>
+        <div class="ai-box ai-grad" id="diagAi" style="margin-top:14px"></div>
+      </div>
+      <div class="card ai-card" id="followCard" style="margin-top:16px;display:none">
+        <h3><span class="ic-b ai-ic">🎯</span>精准帮扶闭环 · 跨校结对与 2 周追踪复盘 <span class="tag" style="margin-left:auto" id="followTag">待发起</span></h3>
+        <div class="hint">不是听完课就结束：用同等基础下高增值教师结对磨课，2 周后同类课再测验证教研实效</div>
+        <div id="followIntro"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="runFollowBtn">🤝 发起跨校结对磨课 → 查看 2 周后追踪复测</button></div>
+        <div id="followOut" style="display:none;margin-top:14px"></div>
+      </div>
+      <div class="next"><button class="btn ghost" data-go="6">← 上一步</button><button class="btn" id="to8" disabled>沉淀到经验库 →</button></div>
+    </section>
+
+    <!-- 8 经验库 -->
+    <section class="panel" id="s8">
+      <div class="ph ph-r">
+        <div class="ph-main"><span class="ph-k">STEP 08 · 教研室 · L4 资产沉淀</span><h2>经验库</h2><p>按复测提升排名，最好的教案和题目推送给下一位首次执教的老师</p></div>
+        <button class="btn sec sm" id="exportDistrictDoc">📄 导出《区级教研闭环简报》</button>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3 id="libTitle"></h3>
+          <div class="hint">排名看“同等基础下的复测提升”，基础好的学校不会自动排前面</div>
+          <div class="lib" id="lib"></div>
+        </div>
+        <div class="card ai-card">
+          <h3><span class="ic-b ai-ic">🎁</span>推送给首次执教本课的老师</h3>
+          <div class="hint">新老师打开备课页就能看到</div>
+          <div class="pkg" id="pkg"></div>
+          <div class="row" style="margin-top:14px;justify-content:flex-end">
+            <button class="btn ghost sm" id="previewNew" style="display:none">👀 预览新老师备课页 →</button>
+            <button class="btn ai" id="push">推送到新老师的备课页</button>
+          </div>
+        </div>
+      </div>
+      <div class="loopbox"><b>闭环在这里接上：</b>新老师用推荐教案上课 → 课堂两轮数据自动回来 → 改出效果更好的版本会进入经验库参与排名 → 下一位老师拿到的是更好的版本。<br><b>最好的教案，是被课堂数据选出来的。</b></div>
+      <div class="next"><button class="btn ghost" data-go="7">← 上一步</button><button class="btn ghost" id="restart">↺ 换个学科再演示</button></div>
+    </section>
+
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+
+<!-- 设置抽屉 -->
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-hd"><span class="ic-b ai-ic">±</span><b>汇报定制与模型参数</b><button class="x" id="closeCfg" aria-label="关闭设置">✕</button></div>
+  <div class="dr-tabs" id="drTabs">
+    <button data-t="t0" class="on">汇报定制</button><button data-t="t1">模型连接</button><button data-t="t2">教学分析</button><button data-t="t3">变式题</button>
+    <button data-t="t4">识别与诊断</button><button data-t="t5">提示词</button><button data-t="t6">调用记录</button>
+  </div>
+  <div class="dr-body">
+    <div class="tp on" id="t0">
+      <div class="note" style="margin-top:0;margin-bottom:14px">外出汇报或给其他省市教育局演示时，修改下方区域与学校名称，全站界面与导出简报 1 秒完成本地化切换。</div>
+      <div class="row" style="margin-bottom:14px">
+        <button class="btn ghost sm" data-loc-preset="default">东湖区（默认）</button>
+        <button class="btn ghost sm" data-loc-preset="generic">省市通用示范区</button>
+        <button class="btn ghost sm" data-loc-preset="city">高新区示范版</button>
+      </div>
+      <label class="f"><span>产品品牌名称</span><input data-k="brandName" placeholder="加减课堂"></label>
+      <label class="f"><span>汇报省市 / 区县名称</span><input data-k="regionName" placeholder="例如：东湖区 / 西湖区 / 锦江区"></label>
+      <div class="f2">
+        <label class="f"><span>示范校前缀</span><input data-k="mySchool" placeholder="东湖实验"><em>自动按学段补齐小学/中学/高级中学</em></label>
+        <label class="f"><span>执教教师称呼</span><input data-k="myTeacher" placeholder="张老师"></label>
+      </div>
+      <div class="f2">
+        <label class="f"><span>覆盖学校数（所）</span><input type="number" min="8" max="200" data-k="schoolCount"></label>
+        <label class="f"><span>覆盖班级数（个）</span><input type="number" min="8" max="500" data-k="classCount"></label>
+      </div>
+    </div>
+    <div class="tp" id="t1">
+      <label class="f"><span>DeepSeek API Key</span><input type="password" data-k="apiKey" placeholder="sk-…（留空则使用离线示例）" autocomplete="off"></label>
+      <label class="ck"><input type="checkbox" data-k="remember">在这台电脑上记住 Key（不勾选则关闭页面后清除）</label>
+      <label class="f"><span>接口地址</span><input data-k="baseUrl"><em>默认官方地址。正式部署时改成自己后端的 AI 网关地址</em></label>
+      <label class="f"><span>模型</span><select data-k="model"><option value="deepseek-flash">deepseek-flash（快、便宜，支持图片）</option><option value="deepseek-v4-pro">deepseek-v4-pro（更强，不支持图片）</option><option value="deepseek-chat">deepseek-chat（标准对话模型）</option><option value="deepseek-reasoner">deepseek-reasoner（深度推理模型）</option><option value="custom">自定义模型名…</option></select><em>使用内置纯文本模型识别照片时会自动切换为 deepseek-flash；自定义模型将原样透传</em></label>
+      <label class="f" id="customModelWrap" style="display:none"><span>自定义模型名</span><input data-k="customModel" placeholder="例如：deepseek-chat / qwen-vl-max / gpt-4o-mini"></label>
+      <label class="ck"><input type="checkbox" data-k="thinking">开启思考模式（更准，但课堂实时建议会变慢）</label>
+      <label class="f"><span>思考强度</span><select data-k="effort"><option value="low">low</option><option value="high">high</option><option value="max">max</option></select></label>
+      <label class="f"><span>温度 <b data-v="temperature"></b></span><input type="range" min="0" max="1.5" step="0.1" data-k="temperature"><em>仅在关闭思考模式时生效。越低越稳定</em></label>
+      <div class="f2"><label class="f"><span>最大输出 tokens</span><input type="number" min="500" max="16000" step="500" data-k="maxTokens"></label>
+        <label class="f"><span>超时（秒）</span><input type="number" min="10" max="300" data-k="timeout"></label></div>
+      <div class="row"><button class="btn ai sm" id="testBtn">测试连接</button><span class="muted" id="testRes"></span></div>
+      <div class="note">演示版在浏览器里直接调用接口，Key 只保存在本机浏览器。正式产品必须由后端转发，不能把 Key 放在前端。</div>
+    </div>
+    <div class="tp" id="t2">
+      <label class="f"><span>分析深度</span><select data-k="depth"><option>简要</option><option>标准</option><option>详细</option></select></label>
+      <label class="f"><span>建议风格</span><select data-k="adviceStyle"><option>只给步骤</option><option>步骤 + 话术</option><option>步骤 + 话术 + 板书要点</option></select></label>
+      <label class="f"><span>单条建议用时上限 <b data-v="adviceMinutes"></b> 分钟</span><input type="range" min="1" max="5" step="1" data-k="adviceMinutes"></label>
+      <label class="f"><span>未设置时的默认达标线 <b data-v="passDefault"></b>%</span><input type="range" min="50" max="95" step="5" data-k="passDefault"></label>
+      <label class="f"><span>复测触发规则</span><select data-k="retestRule"><option>低于预期</option><option>低于预期 10 个百分点以上</option><option>所有题都复测</option></select></label>
+    </div>
+    <div class="tp" id="t3">
+      <label class="f"><span>每题变式题数量 <b data-v="variantCount"></b></span><input type="range" min="1" max="3" step="1" data-k="variantCount"><em>复测时使用第一道，其余留给作业和区级诊断</em></label>
+      <label class="f"><span>变式难度</span><select data-k="variantDifficulty"><option>略易</option><option>同等</option><option>略难</option></select></label>
+      <label class="f"><span>变式方式</span><select data-k="variantType"><option>只换数字</option><option>换数字或情境</option><option>换问法（正向变逆向）</option><option>综合变式</option></select></label>
+      <label class="ck"><input type="checkbox" data-k="variantKeepOptions">错误选项保留原题的典型错误类型（更能检验是否真懂）</label>
+    </div>
+    <div class="tp" id="t4">
+      <label class="f"><span>识别置信度低于 <b data-v="confWarn"></b>% 时提醒老师确认</span><input type="range" min="50" max="95" step="5" data-k="confWarn"></label>
+      <label class="f"><span>答案疑似错误报警：某错误选项占比超过 <b data-v="anomalyShare"></b>%</span><input type="range" min="30" max="70" step="5" data-k="anomalyShare"></label>
+      <label class="ck"><input type="checkbox" data-k="kpStrict">知识点使用规范表述（便于区里汇总）</label>
+      <label class="ck"><input type="checkbox" data-k="antiLeak">区级诊断时每校自动换成难度相当的变式题</label>
+      <label class="f"><span>诊断规则：前置题低于 <b data-v="preCut"></b>% 判为学生基础问题</span><input type="range" min="50" max="90" step="5" data-k="preCut"></label>
+      <label class="f"><span>诊断规则：复测提升 ≥ <b data-v="gainCut"></b> 个百分点判为已当堂纠正</span><input type="range" min="5" max="30" step="1" data-k="gainCut"></label>
+    </div>
+    <div class="tp" id="t5">
+      <div class="note" style="margin-top:0">花括号里的变量会自动替换成当前学段、学科和上面的参数。改坏了可以恢复默认。</div>
+      <label class="f"><span>教案解析</span><textarea rows="7" data-p="plan"></textarea></label>
+      <label class="f"><span>题目识别与变式题</span><textarea rows="9" data-p="recognize"></textarea></label>
+      <label class="f"><span>实时教学建议</span><textarea rows="7" data-p="coach"></textarea></label>
+      <label class="f"><span>区级诊断解读</span><textarea rows="6" data-p="diag"></textarea></label>
+      <label class="f"><span>定制方案画册（含产品红线约束）</span><textarea rows="9" data-p="brochure"></textarea></label>
+      <button class="btn ghost sm" id="resetPrompts">恢复默认提示词</button>
+    </div>
+    <div class="tp" id="t6"><div id="logList" class="loglist"></div></div>
+  </div>
+</aside>
+<!-- 标准文档预览与打印弹窗（分层作业单 / 单课实录 / 区级诊断简报） -->
+<div class="modal-bg" id="docModal" role="dialog" aria-modal="true" aria-label="标准交付文档预览">
+  <div class="modal modal-doc">
+    <div class="modal-hd"><span class="ic-b">📄</span><b id="docModalTitle">文档预览</b><button class="x" id="closeDocModal" aria-label="关闭预览">✕</button></div>
+    <div class="modal-bd doc-sheet" id="docModalBody"></div>
+    <div class="modal-ft">
+      <button class="btn ghost sm" id="copyDocBtn">📋 复制文本</button>
+      <button class="btn sec sm" id="closeDocModal2">关闭</button>
+      <button class="btn sm" id="printDocBtn">🖨️ 打印 / 另存 A4 PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- 四级数据权限合规弹窗 -->
+<div class="modal-bg" id="secModal" role="dialog" aria-modal="true" aria-label="四级数据权限与合规说明">
+  <div class="modal">
+    <div class="modal-hd"><span class="ic-b">🛡</span><b>四级数据权限隔离与合规说明</b><button class="x" id="closeSecModal" aria-label="关闭弹窗">✕</button></div>
+    <div class="modal-bd" id="secModalBody"></div>
+    <div class="modal-ft"><button class="btn" id="secModalOk">我知道了</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="pro.js"></script>
+</body>
+</html>

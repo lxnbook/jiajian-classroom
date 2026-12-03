@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加减课堂 · 展会现场定制 A4 专属方案画册</title>
+<link rel="stylesheet" href="brochure.css">
+</head>
+<body>
+<div class="studio">
+
+  <!-- 左侧：15 秒现场快速定制表单 -->
+  <aside class="ctrl">
+    <div class="ctrl-hd">
+      <div class="brand">
+        <span class="logo">±</span>
+        <div><b>现场定制方案画册</b><small>15 秒生成 · 彩色 A4 现场即打即带走</small></div>
+      </div>
+      <div class="hd-links">
+        <a href="home.html">官网</a>
+        <a href="index.html">系统</a>
+      </div>
+    </div>
+
+    <div class="ctrl-body">
+      <div class="sec-l">一键模拟典型来宾（快速演示）</div>
+      <div class="presets" id="presets">
+        <button class="pr-btn on" data-pr="bureau">🏛 区县教研室主任<small>绵阳涪城区 · 18校46班</small></button>
+        <button class="pr-btn" data-pr="principal">🏫 中心校 / 校长<small>桂林阳朔 · 整校18班</small></button>
+        <button class="pr-btn" data-pr="teacher">👩‍🏫 教研组长 / 教师<small>郑州初中 · 数学12班</small></button>
+        <button class="pr-btn" data-pr="partner">🤝 装备生态伙伴<small>济南区域 · 60班示范</small></button>
+      </div>
+
+      <div class="sec-l">01 · 来宾与地域信息</div>
+      <div class="f2">
+        <label class="f"><span>所在省市 / 区县</span><input id="fCity" placeholder="如：绵阳市涪城区"></label>
+        <label class="f"><span>单位 / 学校名称</span><input id="fOrg" placeholder="如：涪城区教研室"></label>
+      </div>
+      <div class="f2">
+        <label class="f"><span>来宾称呼</span><input id="fGuest" placeholder="如：王主任 / 李校长"></label>
+        <label class="f"><span>来宾角色</span>
+          <select id="fRole">
+            <option value="bureau">区县教育局 / 教研室</option>
+            <option value="principal">学校校长 / 教务处</option>
+            <option value="teacher">教研组长 / 一线教师</option>
+            <option value="partner">教育装备生态伙伴</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sec-l">02 · 学段、学科与覆盖规模</div>
+      <div class="chips" id="stageChips">
+        <button type="button" class="ch on" data-st="小学">小学</button>
+        <button type="button" class="ch on" data-st="初中">初中</button>
+        <button type="button" class="ch" data-st="高中">高中</button>
+      </div>
+      <div class="f2">
+        <label class="f"><span>重点关注学科</span>
+          <select id="fSubj">
+            <option value="数学">数学</option>
+            <option value="语文">语文</option>
+            <option value="英语">英语</option>
+            <option value="物理">物理</option>
+            <option value="化学">化学</option>
+            <option value="科学">科学</option>
+            <option value="全学科">全学科统筹</option>
+          </select>
+        </label>
+        <label class="f"><span>目前日常教研现状</span>
+          <select id="fRoutine">
+            <option value="周度集体备课 + 传统推门听课">周度集体备课 + 传统推门听课</option>
+            <option value="以单元/月考成绩汇总为主，缺课堂过程数据">以单元/月考分数统计为主，缺课堂过程数据</option>
+            <option value="跨校联合教研多，但帮扶实效难追踪">跨校联合教研多，但帮扶实效难量化追踪</option>
+            <option value="正在探索 AI 进课堂，寻找轻量化落地抓手">正在探索 AI 进课堂，寻找务实落地抓手</option>
+          </select>
+        </label>
+      </div>
+      <div class="f3">
+        <label class="f"><span>覆盖学校数</span><input type="number" id="fSchools" min="1" max="300" value="18"></label>
+        <label class="f"><span>覆盖班级数</span><input type="number" id="fClasses" min="1" max="600" value="46"></label>
+        <label class="f"><span>约覆盖人数</span><input type="number" id="fStudents" min="20" max="30000" value="1932"></label>
+      </div>
+
+      <div class="sec-l">03 · 最关注的痛点与需求（可多选）</div>
+      <div class="pain-list" id="painList">
+        <label class="pain-ck on"><input type="checkbox" value="blind" checked><span>教研听课偏经验化，缺乏常态课真实学情数据</span></label>
+        <label class="pain-ck on"><input type="checkbox" value="fair" checked><span>城乡/薄弱校差距大，唯分数排名挫伤老师积极性</span></label>
+        <label class="pain-ck on"><input type="checkbox" value="burden" checked><span>老师日常工作负荷重，抵触人工填表与打卡汇报</span></label>
+        <label class="pain-ck"><input type="checkbox" value="young"><span>年轻教师 / 跨学科教师多，急需随堂专业指导</span></label>
+        <label class="pain-ck"><input type="checkbox" value="ai"><span>想借 AI 赋能课堂，但通用大模型脱离真实学情</span></label>
+        <label class="pain-ck"><input type="checkbox" value="light"><span>不希望学生带平板伤眼分心，倾向无屏轻量化硬件</span></label>
+      </div>
+
+      <div class="sec-l">04 · 现场原话 / 特殊校情（交给 AI 深度定制）</div>
+      <label class="f"><span>来宾现场原话或本地特色背景（选填）</span>
+        <textarea id="fExtra" rows="2" placeholder="例如：乡镇初中英语转岗老师多、山路远跨校教研难，希望先在 2 所薄弱校做样板…"></textarea>
+      </label>
+
+      <div class="sec-l">05 · 推进节奏与展台顾问印记</div>
+      <label class="f"><span>资金与推进倾向</span>
+        <select id="fBudget">
+          <option value="pilot">轻量试点先行（1–3 班先验证，老师好用再扩）</option>
+          <option value="school">校级专项分步部署（单年级 / 整校常态化）</option>
+          <option value="district">区县统筹专项推进（区域四级教研覆盖）</option>
+          <option value="research">暂不谈预算，先聚焦教研方法论与单班体验</option>
+        </select>
+      </label>
+      <div class="f3">
+        <label class="f"><span>专属顾问</span><input id="fRep" value="陈顾问"></label>
+        <label class="f"><span>电话/微信</span><input id="fPhone" value="138-0000-2026"></label>
+        <label class="f"><span>展位号</span><input id="fBooth" value="A2馆 · B18"></label>
+      </div>
+    </div>
+
+    <div class="ctrl-ft">
+      <div class="ai-bar">
+        <span class="ai-st" id="aiSt">离线角色模板</span>
+        <button type="button" class="ai-cfg-link" id="openAiCfg">⚙ DeepSeek 与红线</button>
+      </div>
+      <button class="btn ai" id="aiGenBtn">✦ DeepSeek 深度定制本方案</button>
+      <button class="btn" id="printBtn">🖨️ 彩色 A4 现场打印 / 另存 PDF（4 页）</button>
+      <div class="btn-row">
+        <button class="btn sec sm" id="syncDemoBtn">🚀 带此信息进系统演示</button>
+        <button class="btn sec sm" id="copySummaryBtn">📋 复制核心摘要</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧：实时 4 页彩色 A4 画册渲染区 -->
+  <main class="stage">
+    <div class="stage-tip">
+      <span>📄 <b>实时 A4 彩打预览（共 4 页）</b>：白底暖纸编辑风，普通 80g 彩打绝不洇墨</span>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="mode-pill" id="liveBadge">离线角色定制</span>
+        <button type="button" class="ai-cfg-link" id="resetAiBtn" style="display:none">↺ 切回基础模板</button>
+      </div>
+    </div>
+    <div class="ai-banner" id="aiBanner"></div>
+    <div id="booklet"></div>
+  </main>
+</div>
+
+<!-- DeepSeek 模型配置与产品红线约束弹窗 -->
+<div class="modal-bg" id="aiModal" role="dialog" aria-modal="true" aria-label="DeepSeek 配置与产品约束">
+  <div class="modal">
+    <div class="modal-hd"><b>✦ DeepSeek 深度定制配置与产品约束</b><button class="x" id="closeAiModal" aria-label="关闭">✕</button></div>
+    <div class="modal-bd">
+      <div class="guard-box">
+        <b>🛡 已内置产品硬性约束（防大模型跑偏/瞎编）：</b><br>
+        ① 硬件严格限定为 AirHub 基站 + KeyPad 无屏答题器（严禁编造平板/摄像头/抬头率监控）；<br>
+        ② 严禁教师排名与暴露学生隐私，坚持 6–7 分钟嵌入式微测与同等基础复测增值评价；<br>
+        ③ 严格按字段字数输出，客户端自动二次校验红线词，确保 4 页 A4 排版绝不撑破。
+      </div>
+      <label class="f"><span>DeepSeek API Key（与在线演示系统自动共享）</span><input type="password" id="cfgKey" placeholder="sk-…（留空则使用分角色离线引擎）" autocomplete="off"></label>
+      <label class="ck-row"><input type="checkbox" id="cfgRemember"><span>在这台电脑上记住 Key</span></label>
+      <div class="f2">
+        <label class="f"><span>接口地址</span><input id="cfgBase"></label>
+        <label class="f"><span>模型</span>
+          <select id="cfgModel">
+            <option value="deepseek-flash">deepseek-flash（快）</option>
+            <option value="deepseek-v4-pro">deepseek-v4-pro（更强）</option>
+            <option value="deepseek-chat">deepseek-chat（标准对话）</option>
+            <option value="deepseek-reasoner">deepseek-reasoner（推理）</option>
+            <option value="custom">自定义模型名…</option>
+          </select>
+        </label>
+      </div>
+      <label class="f" id="cfgCustomWrap" style="display:none"><span>自定义模型名</span><input id="cfgCustom" placeholder="例如：deepseek-chat / gpt-4o-mini"></label>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <button type="button" class="btn sec sm" id="testAiBtn" style="width:auto">测试连接</button>
+        <span id="testAiRes" style="font-size:12.5px;color:var(--sub)"></span>
+      </div>
+      <details>
+        <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:6px">查看 / 微调产品红线约束提示词（高级）</summary>
+        <label class="f" style="margin-top:8px"><textarea id="cfgPrompt" rows="8" style="font-family:var(--mono);font-size:11.5px"></textarea></label>
+        <button type="button" class="btn ghost sm" id="resetPromptBtn" style="width:auto">恢复默认产品约束提示词</button>
+      </details>
+    </div>
+    <div class="modal-ft">
+      <button type="button" class="btn ghost sm" id="closeAiModal2" style="width:auto">取消</button>
+      <button type="button" class="btn sm" id="saveAiCfg" style="width:auto">保存并启用</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="ai.js"></script>
+<script src="brochure.js"></script>
+</body>
+</html>
