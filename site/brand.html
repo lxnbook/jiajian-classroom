@@ -21,13 +21,15 @@
   --ink:#141413;        --sub:#605E57;        --line:#E3DACC;       --line-s:#CECBC2;
   --warn:#936723;       --warn-soft:#F7EFE0;
 
-  /* 字体系统 */
+  /* 字体系统（正文与数字优先采用阿里巴巴普惠体，配合 tabular-nums 等宽数字对齐） */
   --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
-  --font:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
-  --mono:"JetBrains Mono","Cascadia Code","Consolas",ui-monospace,monospace;
+  --font:"Alibaba PuHuiTi 3.0","Alibaba PuHuiTi 2.0","AlibabaPuHuiTi","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --num:"Alibaba PuHuiTi 3.0","Alibaba PuHuiTi 2.0","AlibabaPuHuiTi","DIN Alternate","MiSans","HarmonyOS Sans SC","PingFang SC","Segoe UI","Microsoft YaHei UI",sans-serif;
+  --mono:var(--num);
+  --code:ui-monospace,"SFMono-Regular","Cascadia Code","Consolas",monospace;
 
   /* 字号标尺 */
-  --text-display:32px;  --text-heading:20px;  --text-body:15px;     --text-mono:13px;
+  --text-display:32px;  --text-heading:20px;  --text-body:15px;     --text-num:13px;     --text-mono:13px;
 
   /* 圆角与阴影 */
   --r-xs:6px; --r-sm:10px; --r:14px; --r-lg:16px;
@@ -36,7 +38,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--ink);font-size:var(--text-body);line-height:1.7;background:var(--bg);-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--ink);font-size:var(--text-body);line-height:1.7;background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
@@ -290,7 +292,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
 .code-tabs{display:flex;gap:6px}
 .code-tabs button{padding:5px 12px;border-radius:7px;font-family:var(--mono);font-size:12px;color:#A8A49B;transition:.15s}
 .code-tabs button.on{background:rgba(217,119,87,.22);color:#FAF0EB}
-.code-pre{padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.68;overflow:auto;max-height:420px;white-space:pre;color:#EAE5DB}
+.code-pre{padding:18px 20px;font-family:var(--code);font-size:12.5px;line-height:1.68;overflow:auto;max-height:420px;white-space:pre;color:#EAE5DB}
 
 /* ===== 页脚与 Toast ===== */
 .footer{padding:32px 0 42px;border-top:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--sub)}
@@ -410,8 +412,8 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
               <code>--text-body</code>
             </div>
             <div class="tb-type-row">
-              <span style="font-family:var(--mono);font-size:13px;color:var(--sub)">Mono 13 数据等宽 +22%</span>
-              <code>--text-mono</code>
+              <span style="font-family:var(--num);font-size:13.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums">Metrics 13 普惠数字 +22%</span>
+              <code>--text-num</code>
             </div>
           </div>
           <div>
@@ -588,7 +590,7 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
     <div class="sec-hd">
       <div class="kicker">03 · TYPOGRAPHY &amp; HIERARCHY</div>
       <h2>字体家族与四级排版标尺</h2>
-      <p>采用「<strong>人文衬线体立调性 + 现代无衬线体保可读 + 等宽字体显数据</strong>」的三字体协同策略，零外部字体依赖，Windows / macOS / 鸿蒙 / Linux 均具备优雅的本地系统回退链。</p>
+      <p>采用「<strong>人文衬线体立调性 + 现代无衬线体保可读 + 阿里巴巴普惠等宽数字显数据</strong>」的三层字体协同策略：告别带斜线 0 的程序员终端等宽字，让课堂百分比与增值数据同样温润耐看，同时开启 <code>tabular-nums</code> 保持纵向严丝合缝对齐。</p>
     </div>
 
     <div class="font-cards">
@@ -599,16 +601,16 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
         <code>--serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;</code>
       </div>
       <div class="fc">
-        <div class="tb-lbl">BODY &amp; UI CONTROLS · 无衬线体</div>
+        <div class="tb-lbl">BODY &amp; UI CONTROLS · 普惠/无衬线正文</div>
         <div class="fc-sample" style="font-family:var(--font);font-weight:500">常态课堂 Aa</div>
-        <div style="font-size:13px;color:var(--sub)">用于正文段落、按钮文字、表单输入框、表格内容与卡片说明，小字号高清晰度无笔画粘连。</div>
-        <code>--font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;</code>
+        <div style="font-size:13px;color:var(--sub)">用于正文段落、按钮文字、表单输入框与表格说明，优先匹配阿里巴巴普惠体，离线平滑回退系统无衬线体。</div>
+        <code>--font: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi 2.0", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", sans-serif;</code>
       </div>
       <div class="fc">
-        <div class="tb-lbl">METRICS &amp; CODE · 等宽字体</div>
-        <div class="fc-sample" style="font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums">+22% · 04</div>
-        <div style="font-size:13px;color:var(--sub)">用于课堂正确率、复测增值、时间条分钟数、英文 Kicker 标签与专属方案编号，数字纵向严格对齐。</div>
-        <code>--mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;</code>
+        <div class="tb-lbl">METRICS &amp; DATA · 阿里巴巴普惠数字（TABULAR-NUMS）</div>
+        <div class="fc-sample" style="font-family:var(--num);font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums">+22% · 04</div>
+        <div style="font-size:13px;color:var(--sub)">摒弃带斜线 0 的编程字体，采用免费商用的阿里巴巴普惠体 / DIN / 鸿蒙无衬线数字配合 <code>tabular-nums</code>，课堂正确率、增值数字既温润圆融又纵向对齐。</div>
+        <code>--num: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi 2.0", "DIN Alternate", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Segoe UI", sans-serif;</code>
       </div>
     </div>
 
@@ -629,9 +631,9 @@ table.spec-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:64
         <div class="ts-spec">Sans · 400 / 500<br>Line-height: 1.68–1.72<br>Print Body: 11.5px</div>
       </div>
       <div class="ts-row">
-        <div class="ts-meta"><b>--text-mono · 13px</b><span>指标数字 / 徽标编号 / 英文标</span></div>
-        <div style="font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--clay-d)">PRE 62% → POST 84% (+22%) · PAGE 01 / 04 · JJ-2026-A2B18</div>
-        <div class="ts-spec">Mono · 500 / 700<br>tabular-nums<br>Print Mono: 9.5–10.5px</div>
+        <div class="ts-meta"><b>--text-num · 13px</b><span>指标数字 / 徽标编号 / 英文标</span></div>
+        <div style="font-family:var(--num);font-size:13.5px;font-weight:600;line-height:1.5;color:var(--clay-d);font-variant-numeric:tabular-nums">PRE 62% → POST 84% (+22%) · PAGE 01 / 04 · JJ-2026-A2B18</div>
+        <div class="ts-spec">PuHuiTi / DIN · 600<br>tabular-nums<br>Print Num: 9.5–10.5px</div>
       </div>
     </div>
   </div>
@@ -931,11 +933,13 @@ const CSS_SNIPPET = `/* ===== 加减课堂 · Birchline Brand Design Tokens v1.0
   --ink: #141413;        --sub: #605E57;        --line: #E3DACC;       --line-s: #CECBC2;
   --warn: #936723;       --warn-soft: #F7EFE0;
 
-  /* Typography */
+  /* Typography（阿里巴巴普惠体优先 + tabular-nums 等宽数字） */
   --serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  --mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
-  --text-display: 32px;  --text-heading: 20px;  --text-body: 15px;     --text-mono: 13px;
+  --font: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi 2.0", "AlibabaPuHuiTi", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --num: "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi 2.0", "AlibabaPuHuiTi", "DIN Alternate", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --mono: var(--num);
+  --code: ui-monospace, "SFMono-Regular", "Cascadia Code", "Consolas", monospace;
+  --text-display: 32px;  --text-heading: 20px;  --text-body: 15px;     --text-num: 13px;
 
   /* Space, Radius & Elevation */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
@@ -955,8 +959,8 @@ const JSON_SNIPPET = JSON.stringify({
   typography: {
     display: { size: '32px', family: 'serif', weight: 700 },
     heading: { size: '20px', family: 'serif', weight: 700 },
-    body: { size: '15px', family: 'sans', weight: 400 },
-    mono: { size: '13px', family: 'monospace', weight: 500 }
+    body: { size: '15px', family: 'Alibaba PuHuiTi / sans', weight: 400 },
+    metrics: { size: '13px', family: 'Alibaba PuHuiTi / DIN Alternate', weight: 600, fontVariantNumeric: 'tabular-nums' }
   },
   spacePx: [4, 8, 12, 16, 24, 32, 48],
   radiusPx: { badge: 6, control: 10, card: 14, modal: 16, pill: 99 },
