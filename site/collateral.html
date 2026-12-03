@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加减课堂 · 品牌物料模板（展位背板 / 答题器丝印 / 名片 / 信纸）</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg">
+<style>
+:root{
+  --clay:#D97757;--clay-h:#C66545;--clay-d:#A84C2F;--clay-soft:#FAF0EB;
+  --olive:#788C5D;--olive-d:#4C5E36;--olive-soft:#EEF3E8;
+  --sky:#6A8CAF;--sky-d:#456587;--sky-soft:#ECF2F7;
+  --oat:#E3DACC;--oat-soft:#F2EEE6;
+  --slate:#141413;--g500:#7A7871;--g300:#CECBC2;--white:#FFFFFF;
+  --bg:#FAF9F5;--surface:#F4F1EA;--ink:#141413;--sub:#605E57;--line:#E3DACC;--line-s:#CECBC2;
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --font:"Alibaba PuHuiTi 3.0","Alibaba PuHuiTi 2.0","AlibabaPuHuiTi","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --num:"Alibaba PuHuiTi 3.0","Alibaba PuHuiTi 2.0","AlibabaPuHuiTi","DIN Alternate","MiSans","HarmonyOS Sans SC","PingFang SC","Segoe UI","Microsoft YaHei UI",sans-serif;
+  --sh:0 1px 2px rgba(20,20,19,.04),0 8px 24px rgba(20,20,19,.06);
+  --sh-lg:0 20px 52px rgba(20,20,19,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);font-size:15px;line-height:1.7;background:var(--bg);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit;font-size:13.5px;color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+.nav{position:sticky;top:0;z-index:30;background:rgba(250,249,245,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.lg{display:inline-block;flex:none}
+.lg svg{width:100%;height:100%;display:block}
+.brand b{font-family:var(--serif);font-size:17px;display:block;line-height:1.15}
+.brand small{font-size:11px;color:var(--g500);letter-spacing:.5px}
+.nav-links{display:flex;gap:20px;font-size:13.5px;color:var(--sub)}
+.nav-links a:hover{color:var(--clay-d)}
+.nav-acts{display:flex;gap:8px}
+.btn{background:var(--clay);color:#fff;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:500;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--clay);transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--clay-h);border-color:var(--clay-h)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--slate)}
+.btn.sec:hover{background:var(--oat-soft)}
+.btn.ghost{background:var(--oat-soft);color:var(--sub);border-color:transparent}
+.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+
+.hero{padding:44px 0 36px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#F4F1EA 0%,#FAF9F5 240px)}
+.kicker{font-family:var(--num);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--clay-d);display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600}
+.kicker::before{content:"";width:18px;height:2px;background:var(--clay);border-radius:2px}
+.hero h1{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.25;margin-bottom:8px}
+.hero p{color:var(--sub);max-width:760px}
+
+.panel{margin:26px 0 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--sh)}
+.panel h3{font-family:var(--serif);font-size:16px;margin-bottom:10px}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.f span{display:block;font-size:12px;font-weight:600;margin-bottom:3px}
+.f input{width:100%;border:1px solid var(--line-s);border-radius:8px;padding:7px 10px;background:#fff;outline:none}
+.f input:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(217,119,87,.15)}
+
+.item{padding:48px 0;border-bottom:1px solid var(--line)}
+.item:nth-of-type(even){background:var(--surface)}
+.item-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.item-hd h2{font-family:var(--serif);font-size:26px;line-height:1.3}
+.item-hd p{color:var(--sub);font-size:14px;max-width:700px;margin-top:4px}
+.spec-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.spec-row span{font-family:var(--num);font-size:12px;padding:3px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+.note{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--sky-soft);border:1px solid rgba(106,140,175,.35);color:var(--sky-d);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+
+/* ===== 展位背板 4:3 ===== */
+.bo{container-type:inline-size;position:relative;width:100%;max-width:920px;aspect-ratio:4/3;background:var(--bg);border:1px solid var(--line-s);border-radius:6px;overflow:hidden;box-shadow:var(--sh-lg);margin:0 auto}
+.bo .top{position:absolute;left:6cqw;right:6cqw;top:4.6cqw;display:flex;align-items:center;justify-content:space-between}
+.bo .bn{display:flex;align-items:center;gap:1.6cqw}
+.bo .bn b{font-family:var(--serif);font-size:3.2cqw;line-height:1.1;display:block}
+.bo .bn small{font-family:var(--num);font-size:1.2cqw;letter-spacing:.3cqw;color:var(--g500)}
+.bo .tag{font-family:var(--num);font-size:1.5cqw;padding:.6cqw 1.6cqw;border-radius:99px;border:.15cqw solid var(--line-s);color:var(--sub);background:#fff}
+.bo h1{position:absolute;left:6cqw;top:17cqw;font-family:var(--serif);font-size:7.4cqw;line-height:1.22;letter-spacing:.1cqw;font-weight:700}
+.bo h1 em{font-style:normal;color:var(--clay)}
+.bo .pills{position:absolute;left:6cqw;top:41cqw;display:flex;gap:1.4cqw}
+.bo .pills span{font-family:var(--serif);font-weight:700;font-size:2.4cqw;padding:.8cqw 2cqw;border-radius:1.2cqw}
+.bo .pills .m{background:var(--clay-soft);color:var(--clay-d)}
+.bo .pills .p{background:var(--olive-soft);color:var(--olive-d)}
+.bo .sub{position:absolute;left:6cqw;top:49cqw;width:56cqw;font-size:2cqw;line-height:1.7;color:var(--sub)}
+.bo .big{position:absolute;right:5cqw;top:15cqw;width:30cqw;height:30cqw}
+.bo .stats{position:absolute;left:6cqw;right:6cqw;top:58cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.bo .stats div{background:#fff;border:.15cqw solid var(--line);border-top:.5cqw solid var(--clay);border-radius:1.2cqw;padding:1.4cqw 2cqw}
+.bo .stats div:nth-child(2){border-top-color:var(--olive)}
+.bo .stats div:nth-child(3){border-top-color:var(--sky)}
+.bo .stats b{font-family:var(--num);font-size:4.2cqw;line-height:1.1;display:block}
+.bo .stats span{font-size:1.5cqw;color:var(--sub)}
+.bo .bar{position:absolute;left:0;right:0;bottom:0;height:9cqw;background:var(--slate);color:#FAF9F5;display:flex;align-items:center;justify-content:space-between;padding:0 6cqw}
+.bo .bar::before{content:"";position:absolute;left:0;right:0;top:0;height:.9cqw;background:linear-gradient(90deg,var(--clay) 0 41%,var(--olive) 41% 63%,var(--sky) 63% 80%,var(--oat) 80% 100%)}
+.bo .bar .l{display:flex;align-items:center;gap:1.4cqw;font-size:2cqw}
+.bo .bar .r{font-family:var(--num);font-size:2cqw;color:var(--oat)}
+
+/* ===== KeyPad 丝印 ===== */
+.kp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--sh)}
+.kp-card svg{width:min(100%,260px);height:auto;display:block;margin:0 auto 8px}
+.kp-card h4{font-family:var(--serif);font-size:15px;margin-bottom:2px}
+.kp-card p{font-size:12.5px;color:var(--sub)}
+.kp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+/* ===== 名片 ===== */
+.cd{container-type:inline-size;position:relative;width:100%;aspect-ratio:90/54;border-radius:6px;overflow:hidden;border:1px solid var(--line-s);box-shadow:var(--sh)}
+.cd.f{background:#fff}
+.cd.f::before{content:"";position:absolute;left:0;right:0;top:0;height:1.8cqw;background:linear-gradient(90deg,var(--clay) 0 41%,var(--olive) 41% 63%,var(--sky) 63% 80%,var(--oat) 80% 100%)}
+.cd.f .hd{position:absolute;left:6cqw;top:7cqw;display:flex;align-items:center;gap:2.4cqw}
+.cd.f .hd b{font-family:var(--serif);font-size:5.2cqw;line-height:1.1;display:block}
+.cd.f .hd small{font-family:var(--num);font-size:2.2cqw;color:var(--g500);letter-spacing:.3cqw}
+.cd.f .nm{position:absolute;left:6cqw;top:27cqw;font-family:var(--serif);font-size:8cqw;font-weight:700;line-height:1.1}
+.cd.f .tt{position:absolute;left:6cqw;top:38cqw;font-size:3.6cqw;color:var(--sub)}
+.cd.f .ct{position:absolute;left:6cqw;right:6cqw;bottom:5.5cqw;font-family:var(--num);font-size:3.4cqw;color:var(--ink);line-height:1.6;display:flex;justify-content:space-between;align-items:flex-end}
+.cd.f .ct i{font-style:normal;color:var(--clay-d);font-weight:700}
+.cd.b{background:var(--slate);color:#FAF9F5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.4cqw}
+.cd.b .sl{font-family:var(--serif);font-size:5cqw;font-weight:700;letter-spacing:.2cqw}
+.cd.b .mt{display:flex;gap:2.6cqw;font-family:var(--serif);font-size:3.2cqw;font-weight:700}
+.cd.b .mt .m{color:#F0A890}.cd.b .mt .p{color:#BCCDA3}
+.cd.b .url{font-family:var(--num);font-size:2.4cqw;color:var(--oat);letter-spacing:.3cqw}
+.cd-sheet{display:none}
+
+/* ===== 信纸 ===== */
+.lt-wrap{display:flex;justify-content:center}
+.lt{container-type:inline-size;width:min(100%,560px);aspect-ratio:210/297;background:#fff;border:1px solid var(--line-s);box-shadow:var(--sh-lg);position:relative;overflow:hidden}
+.lt .hd{position:absolute;left:9.5cqw;right:9.5cqw;top:6cqw;display:flex;align-items:center;justify-content:space-between;padding-bottom:3cqw;border-bottom:.3cqw solid var(--slate)}
+.lt .hd .bn{display:flex;align-items:center;gap:2cqw}
+.lt .hd b{font-family:var(--serif);font-size:4.4cqw;line-height:1.1;display:block}
+.lt .hd small{font-family:var(--num);font-size:1.6cqw;color:var(--g500);letter-spacing:.3cqw}
+.lt .hd .r{text-align:right;font-family:var(--num);font-size:1.7cqw;color:var(--sub);line-height:1.6}
+.lt .tl{position:absolute;left:9.5cqw;right:9.5cqw;top:24cqw;font-size:2.3cqw;line-height:1.9}
+.lt .tl .to{font-family:var(--serif);font-size:2.8cqw;font-weight:700;margin-bottom:2cqw}
+.lt .tl i{display:block;height:1.4cqw;border-radius:.7cqw;background:var(--oat-soft);margin-bottom:1.6cqw}
+.lt .ft{position:absolute;left:9.5cqw;right:9.5cqw;bottom:6cqw;border-top:.2cqw solid var(--line);padding-top:2cqw;display:flex;justify-content:space-between;font-family:var(--num);font-size:1.5cqw;color:var(--g500)}
+.lt .ft::before{content:"";position:absolute;left:0;top:-.2cqw;width:22cqw;height:.5cqw;background:var(--clay)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:var(--slate);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.24s;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.footer{padding:28px 0 40px;font-size:13px;color:var(--sub);background:var(--surface)}
+.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media screen and (max-width:960px){
+  .two,.kp-grid{grid-template-columns:minmax(0,1fr)}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{display:none}
+}
+@media screen and (max-width:560px){
+  .wrap{padding:0 16px}
+  .nav-acts .btn.sec{display:none}
+}
+
+/* ===== 打印：按单项输出，页面尺寸由脚本注入 @page ===== */
+@media print{
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .nav,.hero,.panel,.footer,.toast,.no-print,.item:not(.is-printing){display:none!important}
+  .item.is-printing{padding:0!important;border:none!important;background:#fff!important}
+  .item.is-printing .wrap{max-width:none;padding:0}
+  .item-hd,.spec-row,.note{display:none!important}
+  .is-printing .bo{width:280mm;max-width:none;margin:0 auto;border:none;border-radius:0;box-shadow:none}
+  #it-booth.is-printing{display:flex!important;align-items:center;justify-content:center;height:210mm}
+  .is-printing .kp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8mm;padding:14mm 12mm}
+  .is-printing .kp-card{box-shadow:none;break-inside:avoid}
+  #it-card.is-printing .two{display:none}
+  #it-card.is-printing .cd-sheet{display:block}
+  .cd-sheet .pg{width:210mm;height:296.5mm;padding:13.5mm 15mm;display:grid;grid-template-columns:90mm 90mm;grid-template-rows:repeat(5,54mm);break-after:page}
+  .cd-sheet .pg:last-child{break-after:auto}
+  .cd-sheet .cd{width:90mm;height:54mm;aspect-ratio:auto;border:.1mm dashed #CECBC2;border-radius:0;box-shadow:none}
+  .is-printing .lt{width:210mm;height:296.5mm;aspect-ratio:auto;border:none;box-shadow:none}
+  .is-printing .lt-wrap{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="home.html">
+      <span class="lg" style="width:36px;height:36px" data-logo="#D97757,#141413"></span>
+      <span><b>加减课堂</b><small>COLLATERAL TEMPLATES v1.0</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#it-booth">展位背板</a><a href="#it-keypad">答题器丝印</a><a href="#it-card">名片</a><a href="#it-letter">信纸</a>
+    </nav>
+    <div class="nav-acts">
+      <a class="btn ghost sm" href="brand.html">品牌规范</a>
+      <a class="btn sec sm" href="brochure.html">A4 画册</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">BRAND COLLATERAL</div>
+    <h1>品牌物料模板：展位、硬件、名片与信纸</h1>
+    <p>严格沿用官方双气泡 Logo 与 Birchline 色值。先在下方填写展位与联系人信息，四项物料会同步更新，可逐项打印预览，或把同一版式交给印刷厂放样。</p>
+    <div class="panel">
+      <h3>现场信息（四项物料联动）</h3>
+      <div class="fields">
+        <label class="f"><span>展位号</span><input data-bind="booth" value="A2馆 · B18"></label>
+        <label class="f"><span>姓名</span><input data-bind="name" value="陈顾问"></label>
+        <label class="f"><span>职务</span><input data-bind="title" value="教研产品顾问"></label>
+        <label class="f"><span>电话 / 微信</span><input data-bind="phone" value="138-0000-2026"></label>
+        <label class="f"><span>邮箱</span><input data-bind="email" value="hello@jiajian.edu"></label>
+        <label class="f"><span>信纸收件人</span><input data-bind="to" value="尊敬的教研领导与老师："></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 展位背板 -->
+<section class="item" id="it-booth">
+  <div class="wrap">
+    <div class="item-hd">
+      <div><div class="kicker">01 · BOOTH BACKDROP</div><h2>展位主背板（4:3 横版）</h2><p>三秒讲清品牌主张与三个核心数字。屏幕预览按比例缩放，放样时按 3000 × 2250 mm 输出。</p></div>
+      <button class="btn no-print" data-print="booth">🖨️ 打印 A4 横版小样</button>
+    </div>
+    <div class="spec-row"><span>推荐尺寸 3000×2250 mm</span><span>出血 3 mm</span><span>主底色 #FAF9F5</span><span>收尾条 #141413</span></div>
+    <div class="bo" id="boothArt">
+      <div class="top">
+        <div class="bn"><span class="lg" style="width:6cqw;height:6cqw" data-logo="#D97757,#141413"></span><div><b>加减课堂</b><small>JIAJIAN CLASSROOM</small></div></div>
+        <span class="tag">全国教育装备展示会</span>
+      </div>
+      <h1>AI 赋能教学，<br>从<em>课堂数据</em>开始</h1>
+      <div class="pills"><span class="m">− 为老师工作做减法</span><span class="p">+ 为教研驱动做加法</span></div>
+      <p class="sub">一枚无屏物理答题器，把每节常态课的真实学情接进 AI。不换黑板，不发平板，城乡学校都用得起、用得上。</p>
+      <span class="lg big" data-logo="#D97757,#141413"></span>
+      <div class="stats">
+        <div><b>6–7′</b><span>嵌入 40 分钟常态课</span></div>
+        <div><b>0 台</b><span>学生平板，护眼无屏</span></div>
+        <div><b>10 秒</b><span>生成 A/B 分层作业单</span></div>
+      </div>
+      <div class="bar">
+        <div class="l"><span class="lg" style="width:5cqw;height:5cqw" data-logo="#FFFFFF,#FFFFFF"></span><span>展位 <b data-out="booth">A2馆 · B18</b>　现场 15 秒生成专属 A4 方案</span></div>
+        <div class="r">AI × CLASSROOM DATA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 KeyPad 丝印 -->
+<section class="item" id="it-keypad">
+  <div class="wrap">
+    <div class="item-hd">
+      <div><div class="kicker">02 · KEYPAD SILKSCREEN</div><h2>KeyPad 无屏答题器：外壳与丝印稿</h2><p>左为彩色效果参考，右为单色丝印线稿（#141413，可直接转 AI/CDR 放样）。按键为 A–D 与确认键。</p></div>
+      <button class="btn no-print" data-print="keypad">🖨️ 打印丝印稿</button>
+    </div>
+    <div class="spec-row"><span>机身参考 54 × 86 mm</span><span>丝印单色 #141413</span><span>Logo 最小 8 × 8 mm</span><span>确认键建议陶红 #D97757</span></div>
+    <div class="kp-grid">
+      <div class="kp-card"><div data-keypad="color"></div><h4>彩色效果参考</h4><p>暖白磨砂机身 + 墨黑盲按字符 + 陶红确认键</p><a class="btn ghost sm no-print" style="margin-top:8px" href="assets/keypad/keypad-color.svg" download>下载 .svg</a></div>
+      <div class="kp-card"><div data-keypad="line"></div><h4>单色丝印线稿</h4><p>仅一个专色，适合丝印、激光雕刻与黑白复印</p><a class="btn sm no-print" style="margin-top:8px" href="assets/keypad/keypad-line.svg" download>下载丝印线稿 .svg</a></div>
+    </div>
+    <div class="note">按键字符建议使用思源宋体加粗，并在 A 键与确认键做盲点凸起，方便学生低头不看就能按。<br>发工厂前请注意：独立 SVG 里的文字（A/B/C/D、「加减课堂」、「确认」）是文字对象，在 AI / CDR 里全选后执行「创建轮廓」再发送，避免对方电脑缺字体。文件尺寸已按 54 × 86.4 mm 设置。</div>
+  </div>
+</section>
+
+<!-- 3 名片 -->
+<section class="item" id="it-card">
+  <div class="wrap">
+    <div class="item-hd">
+      <div><div class="kicker">03 · BUSINESS CARD</div><h2>名片（90 × 54 mm，正反面）</h2><p>正面白底省墨，反面深墨底承载口号。打印会输出 A4 两页：第 1 页 10 张正面，第 2 页 10 张反面，双面打印后裁切即可。</p></div>
+      <button class="btn no-print" data-print="card">🖨️ 打印名片整版（2 页）</button>
+    </div>
+    <div class="spec-row"><span>成品 90×54 mm</span><span>出血 3 mm</span><span>建议 300g 哑粉纸</span><span>A4 每版 10 张</span></div>
+    <div class="two">
+      <div class="cd f" id="cardF"></div>
+      <div class="cd b" id="cardB"></div>
+    </div>
+    <div class="cd-sheet" id="cardSheet"></div>
+  </div>
+</section>
+
+<!-- 4 信纸 -->
+<section class="item" id="it-letter">
+  <div class="wrap">
+    <div class="item-hd">
+      <div><div class="kicker">04 · LETTERHEAD</div><h2>A4 信纸（公函 / 方案函）</h2><p>顶部墨黑细线加 Logo，底部陶红短线收尾。正文区留白，可直接用 Word 套打或打印后手写。</p></div>
+      <button class="btn no-print" data-print="letter">🖨️ 打印 A4 信纸</button>
+    </div>
+    <div class="spec-row"><span>A4 210×297 mm</span><span>页边距 20 mm</span><span>纸面纯白 #FFFFFF</span></div>
+    <div class="lt-wrap">
+      <div class="lt" id="letterArt">
+        <div class="hd">
+          <div class="bn"><span class="lg" style="width:8cqw;height:8cqw" data-logo="#D97757,#141413"></span><div><b>加减课堂</b><small>JIAJIAN CLASSROOM</small></div></div>
+          <div class="r"><span data-out="name">陈顾问</span> · <span data-out="title">教研产品顾问</span><br><span data-out="phone">138-0000-2026</span><br><span data-out="email">hello@jiajian.edu</span></div>
+        </div>
+        <div class="tl"><div class="to" data-out="to">尊敬的教研领导与老师：</div><i style="width:96%"></i><i style="width:90%"></i><i style="width:94%"></i><i style="width:60%"></i><br><i style="width:92%"></i><i style="width:97%"></i><i style="width:84%"></i><i style="width:50%"></i></div>
+        <div class="ft"><span>AI 赋能教学，从课堂数据开始</span><span>展位 <span data-out="booth">A2馆 · B18</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <span><b style="font-family:var(--serif);color:var(--ink)">加减课堂</b> · 品牌物料模板 v1.0</span>
+    <span><a href="brand.html">品牌与 UI 规范</a> · <a href="home.html">官方网站</a> · <a href="brochure.html">A4 画册</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P1 = 'M14 10H29Q38 10 38 19V26Q38 35 29 35H16L9 39V34Q5 32 5 26V19Q5 10 14 10Z M20 15H23Q24 15 24 16V20H28Q29 20 29 21V24Q29 25 28 25H24V29Q24 30 23 30H20Q19 30 19 29V25H15Q14 25 14 24V21Q14 20 15 20H19V16Q19 15 20 15Z';
+const P2 = 'M43 25H50Q59 25 59 34V43Q59 51 52 52V57L44 52H33Q24 52 24 43V39H29Q42 39 42 26V25Z M40 38H54Q55 38 55 39V42Q55 43 54 43H40Q39 43 39 42V39Q39 38 40 38Z';
+const logoSvg = (c1, c2) => `<svg viewBox="0 0 64 64" aria-hidden="true"><g fill-rule="evenodd"><path fill="${c1}" d="${P1}"/><path fill="${c2}" d="${P2}"/></g></svg>`;
+
+const F = { booth: 'A2馆 · B18', name: '陈顾问', title: '教研产品顾问', phone: '138-0000-2026', email: 'hello@jiajian.edu', to: '尊敬的教研领导与老师：' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function fillLogos(root) {
+  (root || document).querySelectorAll('[data-logo]').forEach(el => {
+    const [a, b] = el.dataset.logo.split(',');
+    el.innerHTML = logoSvg(a, b);
+  });
+}
+
+function keypadSvg(mode) {
+  const line = mode === 'line';
+  const ink = '#141413';
+  const body = line ? 'none' : '#F4F1EA';
+  const stroke = line ? ink : '#CECBC2';
+  const sw = line ? 1.8 : 2;
+  const btnFill = line ? 'none' : '#FFFFFF';
+  const btnStroke = line ? ink : '#CECBC2';
+  const okFill = line ? 'none' : '#D97757';
+  const okInk = line ? ink : '#FFFFFF';
+  const lc1 = line ? ink : '#D97757';
+  const lc2 = ink;
+  const btn = (cx, cy, t) => `<circle cx="${cx}" cy="${cy}" r="26" fill="${btnFill}" stroke="${btnStroke}" stroke-width="${sw}"/><text x="${cx}" y="${cy + 8.5}" text-anchor="middle" font-size="25" font-weight="700" font-family="Source Han Serif SC,Noto Serif SC,Songti SC,serif" fill="${ink}">${t}</text>`;
+  return `<svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KeyPad ${line ? '单色丝印线稿' : '彩色效果'}">
+    <rect x="10" y="10" width="180" height="300" rx="34" fill="${body}" stroke="${stroke}" stroke-width="${sw}"/>
+    <g transform="translate(72 28) scale(.875)"><g fill-rule="evenodd"><path fill="${lc1}" d="${P1}"/><path fill="${lc2}" d="${P2}"/></g></g>
+    <text x="100" y="108" text-anchor="middle" font-size="11" font-weight="700" font-family="Source Han Serif SC,Noto Serif SC,Songti SC,serif" fill="${ink}" letter-spacing="1">加减课堂</text>
+    ${btn(58, 152, 'A')}${btn(142, 152, 'B')}${btn(58, 220, 'C')}${btn(142, 220, 'D')}
+    <rect x="40" y="264" width="120" height="32" rx="16" fill="${okFill}" stroke="${line ? ink : '#D97757'}" stroke-width="${sw}"/>
+    <text x="100" y="286" text-anchor="middle" font-size="17" font-weight="700" font-family="Source Han Serif SC,Noto Serif SC,Songti SC,serif" fill="${okInk}">确认 ✓</text>
+  </svg>`;
+}
+
+const cardFront = () => `
+  <div class="hd"><span class="lg" style="width:11cqw;height:11cqw">${logoSvg('#D97757', '#141413')}</span><div><b>加减课堂</b><small>AI × CLASSROOM DATA</small></div></div>
+  <div class="nm">${esc(F.name)}</div>
+  <div class="tt">${esc(F.title)}</div>
+  <div class="ct"><div><i>T</i> ${esc(F.phone)}<br><i>E</i> ${esc(F.email)}</div><div style="text-align:right;color:var(--g500)">展位 ${esc(F.booth)}</div></div>`;
+const cardBack = () => `
+  <span class="lg" style="width:20cqw;height:20cqw">${logoSvg('#FFFFFF', '#FFFFFF')}</span>
+  <div class="sl">AI 赋能教学，从课堂数据开始</div>
+  <div class="mt"><span class="m">− 为老师工作做减法</span><span class="p">+ 为教研驱动做加法</span></div>
+  <div class="url">JIAJIAN CLASSROOM</div>`;
+
+function render() {
+  document.querySelectorAll('[data-out]').forEach(el => { el.textContent = F[el.dataset.out]; });
+  document.getElementById('cardF').innerHTML = cardFront();
+  document.getElementById('cardB').innerHTML = cardBack();
+  const front = Array.from({ length: 10 }, () => `<div class="cd f">${cardFront()}</div>`).join('');
+  const back = Array.from({ length: 10 }, () => `<div class="cd b">${cardBack()}</div>`).join('');
+  document.getElementById('cardSheet').innerHTML = `<div class="pg">${front}</div><div class="pg">${back}</div>`;
+}
+function init() {
+  document.querySelectorAll('[data-keypad]').forEach(el => { el.innerHTML = keypadSvg(el.dataset.keypad); });
+  fillLogos();
+  render();
+}
+document.querySelectorAll('[data-bind]').forEach(inp => {
+  inp.addEventListener('input', () => { F[inp.dataset.bind] = inp.value || F[inp.dataset.bind]; render(); });
+});
+
+const PAGE_CSS = {
+  booth: '@page{size:A4 landscape;margin:0}',
+  keypad: '@page{size:A4 portrait;margin:0}',
+  card: '@page{size:A4 portrait;margin:0}',
+  letter: '@page{size:A4 portrait;margin:0}'
+};
+let pageStyle = null;
+function prepPrint(id) {
+  cleanPrint();
+  pageStyle = document.createElement('style');
+  pageStyle.textContent = PAGE_CSS[id];
+  document.head.appendChild(pageStyle);
+  document.getElementById('it-' + id).classList.add('is-printing');
+}
+function cleanPrint() {
+  if (pageStyle) { pageStyle.remove(); pageStyle = null; }
+  document.querySelectorAll('.item.is-printing').forEach(i => i.classList.remove('is-printing'));
+}
+document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => {
+  prepPrint(b.dataset.print);
+  window.print();
+}));
+window.addEventListener('afterprint', cleanPrint);
+
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2000);
+}
+init();
+</script>
+</body>
+</html>
